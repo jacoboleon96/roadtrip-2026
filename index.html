@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portland → Miami | Road Trip 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --asphalt: #1a1a1a;
+  --dust: #f0ebe1;
+  --horizon: #c8a96e;
+  --sage: #7a9e7e;
+  --rust: #c0522a;
+  --sky: #4a7fa5;
+  --night: #0f0f0f;
+  --stripe: #f7c948;
+  --purple: #9b59b6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--asphalt);
+  color: var(--dust);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* HERO */
+.hero {
+  background: var(--night);
+  border-bottom: 3px solid var(--stripe);
+  padding: 36px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--stripe) 0, var(--stripe) 24px, transparent 24px, transparent 40px);
+}
+
+.hero-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--horizon);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 10vw, 72px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--dust);
+}
+
+.hero-title span { color: var(--stripe); }
+
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--horizon);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-stat strong {
+  display: block;
+  font-size: 20px;
+  color: var(--dust);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.06em;
+}
+
+/* NAV */
+.day-nav {
+  display: flex;
+  overflow-x: auto;
+  background: var(--night);
+  border-bottom: 1px solid #2a2a2a;
+  padding: 0 12px;
+  gap: 2px;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.day-nav::-webkit-scrollbar { display: none; }
+
+.day-tab {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  background: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.day-tab:hover { color: var(--horizon); }
+.day-tab.active { color: var(--stripe); border-bottom-color: var(--stripe); }
+
+/* DAY SECTIONS */
+.day-section { display: none; padding-bottom: 60px; }
+.day-section.active { display: block; }
+
+/* DAY HEADER */
+.day-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid #2a2a2a;
+  position: relative;
+}
+
+.day-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: #222;
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.day-date {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--horizon);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.day-route {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  line-height: 1.1;
+}
+
+.day-stats {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: #222;
+  color: var(--horizon);
+}
+
+.pill-warn { background: #2a1a0a; color: var(--rust); }
+
+/* SUMMARY BAR */
+.day-summary {
+  background: #111;
+  border-top: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 14px 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.summary-item {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #555;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary-item strong {
+  color: var(--dust);
+  font-size: 13px;
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* MAPS LINK BAR */
+.maps-bar {
+  background: #0d1a24;
+  border-bottom: 1px solid #1a3040;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.maps-bar-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--sky);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--sky);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+
+.maps-link:hover { opacity: 0.85; }
+
+/* TIMELINE */
+.timeline {
+  padding: 8px 20px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 38px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: #2a2a2a;
+}
+
+.stop {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  position: relative;
+}
+
+.stop + .stop { border-top: 1px solid #1f1f1f; }
+
+.stop-time {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #444;
+  letter-spacing: 0.06em;
+  min-width: 38px;
+  padding-top: 3px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stop-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.dot-drive    { background: #333; border: 1px solid #444; }
+.dot-fuel     { background: var(--rust); }
+.dot-scenic   { background: var(--sage); }
+.dot-landmark { background: var(--sky); }
+.dot-food     { background: var(--horizon); }
+.dot-sleep    { background: var(--stripe); }
+.dot-event    { background: var(--purple); }
+.dot-airport  { background: var(--sky); }
+.dot-night    { background: #555; border: 1px solid #777; }
+
+.stop-content { flex: 1; min-width: 0; }
+
+.stop-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.label-drive    { color: #444; }
+.label-fuel     { color: var(--rust); }
+.label-scenic   { color: var(--sage); }
+.label-landmark { color: var(--sky); }
+.label-food     { color: var(--horizon); }
+.label-sleep    { color: var(--stripe); }
+.label-event    { color: var(--purple); }
+.label-airport  { color: var(--sky); }
+.label-night    { color: #666; }
+
+.stop-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--dust);
+  line-height: 1.3;
+}
+
+.stop-note {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+.stop-note em { color: var(--horizon); font-style: normal; }
+
+.stop-duration {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #444;
+  margin-top: 4px;
+}
+
+/* COORDINATES CHIP */
+.coords-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.coords-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 2px;
+  padding: 3px 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #666;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.coords-chip:hover { border-color: var(--sky); color: var(--sky); }
+
+.coords-chip svg {
+  width: 10px; height: 10px;
+  flex-shrink: 0;
+}
+
+/* INFO BOXES */
+.info-box {
+  margin: 12px 20px 0;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  padding: 14px 16px;
+  border-radius: 0 2px 2px 0;
+}
+
+.info-box.stripe  { border-left: 3px solid var(--stripe); }
+.info-box.sky     { border-left: 3px solid var(--sky); }
+.info-box.rust    { border-left: 3px solid var(--rust); }
+.info-box.sage    { border-left: 3px solid var(--sage); }
+.info-box.purple  { border-left: 3px solid var(--purple); }
+
+.info-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.info-box.stripe .info-title { color: var(--stripe); }
+.info-box.sky    .info-title { color: var(--sky); }
+.info-box.rust   .info-title { color: var(--rust); }
+.info-box.sage   .info-title { color: var(--sage); }
+.info-box.purple .info-title { color: var(--purple); }
+
+.info-box ul { list-style: none; padding: 0; }
+
+.info-box li {
+  font-size: 12px;
+  color: #888;
+  padding: 3px 0 3px 12px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.info-box li::before { content: '—'; position: absolute; left: 0; color: #444; }
+
+/* MOTEL LINK */
+.motel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  background: #1a1200;
+  border: 1px solid var(--stripe);
+  color: var(--stripe);
+  text-decoration: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.motel-link:hover { background: #2a1e00; }
+
+/* BUDGET */
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #888;
+  padding: 4px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.budget-row:last-child {
+  border-bottom: none;
+  color: var(--dust);
+  font-weight: 600;
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+/* LEGEND */
+.legend { padding: 16px 20px; border-top: 1px solid #222; }
+
+.legend-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #444;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.legend-items { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #666;
+}
+
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 1px solid #1f1f1f;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">The Great American Road Trip · July 2026</div>
+  <div class="hero-title">Portland <span>→</span> Miami</div>
+  <div class="hero-meta">
+    <div class="hero-stat"><strong>~3,400</strong>Miles</div>
+    <div class="hero-stat"><strong>6</strong>Days</div>
+    <div class="hero-stat"><strong>Jul 10</strong>Depart</div>
+    <div class="hero-stat"><strong>Jul 15</strong>Arrive</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="day-nav">
+  <button class="day-tab active" onclick="showDay(0)">Fri · Night</button>
+  <button class="day-tab" onclick="showDay(1)">Day 1 · Sat</button>
+  <button class="day-tab" onclick="showDay(2)">Day 2 · Sun</button>
+  <button class="day-tab" onclick="showDay(3)">Day 3 · Mon</button>
+  <button class="day-tab" onclick="showDay(4)">Day 4 · Tue</button>
+  <button class="day-tab" onclick="showDay(5)">Day 5 · Wed</button>
+  <button class="day-tab" onclick="showDay(6)">Tips &amp; $$$</button>
+</nav>
+
+<!-- ======================================================
+     FRIDAY NIGHT — HEAD START
+     ====================================================== -->
+<div class="day-section active" id="day-0">
+  <div class="day-header">
+    <div class="day-number">0</div>
+    <div class="day-date">Friday · July 10, 2026</div>
+    <div class="day-route">Portland → Twin Falls, ID</div>
+    <div class="day-stats">
+      <span class="pill">~300 miles</span>
+      <span class="pill">~4.5 hrs driving</span>
+      <span class="pill">Depart ~7:30 PM</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Goal<strong>Get a head start</strong></div>
+    <div class="summary-item">Terrain<strong>Oregon high desert</strong></div>
+    <div class="summary-item">Sleep<strong>Twin Falls by midnight</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Full leg</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Portland,+OR/Twin+Falls,+ID" target="_blank">Portland → Twin Falls</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">6:00p</div>
+      <div class="stop-dot dot-food"></div>
+      <div class="stop-content">
+        <div class="stop-label label-food">Dinner</div>
+        <div class="stop-name">Portland, OR — Last meal before the road</div>
+        <div class="stop-note">Eat a proper dinner in Portland. Say your goodbyes. Load the car. You're not starting the trip tired.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=45.5051,-122.6750" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            45.5051, -122.6750
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:30p</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Depart</div>
+        <div class="stop-name">Hit the road — I-84 East</div>
+        <div class="stop-note">Light Friday evening traffic once you clear Portland. The Columbia River Gorge at dusk is beautiful — worth the evening light even on a night drive.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Coffee</div>
+        <div class="stop-name">Pendleton, OR</div>
+        <div class="stop-note">~170 miles from Portland. Fill up, grab a coffee for the driver, stretch. Easy night driving ahead through the Blue Mountains.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=45.6721,-118.7886" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            45.6721, -118.7886
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">11:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Boise, ID</div>
+        <div class="stop-note">Quick fuel top-up. ~300 miles from Portland. 30 minutes to Twin Falls from here — you're almost done.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.6150,-116.2023" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.6150, -116.2023
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">~12:00a</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Sleep</div>
+        <div class="stop-name">Twin Falls, ID — Budget Motel</div>
+        <div class="stop-note">Check in, crash. You've banked 4.5 hours toward the trip. Shoshone Falls is right here in the morning. <em>~$60–80/night.</em></div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=42.5558,-114.4609" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            42.5558, -114.4609
+          </a>
+        </div>
+        <a class="motel-link" href="https://www.booking.com/searchresults.html?ss=Twin+Falls%2C+Idaho&checkin=2026-07-10&checkout=2026-07-11" target="_blank">🛏 Find a motel in Twin Falls</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     DAY 1 — SATURDAY
+     ====================================================== -->
+<div class="day-section" id="day-1">
+  <div class="day-header">
+    <div class="day-number">1</div>
+    <div class="day-date">Saturday · July 11, 2026</div>
+    <div class="day-route">Twin Falls → Jackson, WY</div>
+    <div class="day-stats">
+      <span class="pill">~320 miles</span>
+      <span class="pill">~5 hrs driving</span>
+      <span class="pill">Depart 8:00 AM</span>
+      <span class="pill">🤠 Rodeo tonight!</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Goal<strong>Arrive Jackson by 5 PM</strong></div>
+    <div class="summary-item">Terrain<strong>Idaho → Grand Tetons</strong></div>
+    <div class="summary-item">Tonight<strong>Jackson Hole Rodeo 8 PM</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Full leg</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Twin+Falls,+ID/Jackson,+WY" target="_blank">Twin Falls → Jackson</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">8:00a</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">🌊 First Stop</div>
+        <div class="stop-name">Shoshone Falls Park, Twin Falls, ID</div>
+        <div class="stop-note">The "Niagara of the West" — 212 ft tall, wider than Niagara. <em>$5/car entry.</em> Short flat walk to overlook, injury-friendly. Best in morning light.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=42.5924,-114.4064" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            42.5924, -114.4064
+          </a>
+          <span style="font-size:11px;color:#555;">4155 Shoshone Falls Grade Rd, Twin Falls, ID 83301</span>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:00a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Drive</div>
+        <div class="stop-name">Twin Falls → Idaho Falls — US-93 North then I-15 North</div>
+        <div class="stop-note">Straightforward high desert drive. Idaho Falls is ~2 hrs. Snake River Valley with the mountains building ahead.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">11:00a</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Food</div>
+        <div class="stop-name">Idaho Falls, ID</div>
+        <div class="stop-note">Last major fuel before Jackson — gas gets pricier heading into Wyoming. Fill up completely. Grab lunch here.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.4917,-112.0330" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.4917, -112.0330
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">12:00p</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Drive</div>
+        <div class="stop-name">Idaho Falls → Jackson — US-26 East over Teton Pass</div>
+        <div class="stop-note">~1.5 hrs. The climb over Teton Pass into Wyoming is dramatic — 8,431 ft summit. Then the valley opens up and the Tetons appear. One of the best "reveal" moments in American driving.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">2:00p</div>
+      <div class="stop-dot dot-landmark"></div>
+      <div class="stop-content">
+        <div class="stop-label label-landmark">Historic Site</div>
+        <div class="stop-name">Mormon Row, Grand Teton National Park</div>
+        <div class="stop-note">1890s homestead barns with the Teton peaks as backdrop. One of the most photographed spots in Wyoming. <em>Free. America the Beautiful Pass for park entry.</em> Pull over, walk around.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.6655,-110.6645" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.6655, -110.6645
+          </a>
+          <span style="font-size:11px;color:#555;">Antelope Flats Rd, Moose, WY 83012</span>
+        </div>
+        <div class="stop-duration">⏱ 20 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">2:30p</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">Scenic Stop</div>
+        <div class="stop-name">Jenny Lake, Grand Teton National Park</div>
+        <div class="stop-note">Alpine lake with Teton peaks reflecting in the water. Short flat lakeshore walk. Then slow-drive Teton Park Road north toward Jackson — pull over at every viewpoint.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.7614,-110.7317" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.7614, -110.7317
+          </a>
+          <span style="font-size:11px;color:#555;">Jenny Lake Visitor Center, Moose, WY 83012</span>
+        </div>
+        <div class="stop-duration">⏱ 25 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">4:30p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Check In</div>
+        <div class="stop-name">Jackson, WY — Motel</div>
+        <div class="stop-note">Check in, freshen up fast. Rodeo gates open at 6:30 PM — head over by 7:15 PM to beat the crowd and get good seats. <em>~$80–110/night.</em></div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.4799,-110.7624" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.4799, -110.7624
+          </a>
+        </div>
+        <a class="motel-link" href="https://www.booking.com/searchresults.html?ss=Jackson%2C+Wyoming&checkin=2026-07-11&checkout=2026-07-12" target="_blank">🛏 Find a motel in Jackson</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:15p</div>
+      <div class="stop-dot dot-event"></div>
+      <div class="stop-content">
+        <div class="stop-label label-event">🎉 Rodeo Night</div>
+        <div class="stop-name">Jackson Hole Rodeo — Gates 6:30 PM · Show 8:00 PM</div>
+        <div class="stop-note">Bull riding, barrel racing, bareback bronc. Runs ~9:30–10:00 PM. <em>Tickets already purchased ✓</em> Arrive by 7:15 PM for good seats. General admission.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=43.4762,-110.7695" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            43.4762, -110.7695
+          </a>
+          <span style="font-size:11px;color:#555;">447 Snow King Ave, Jackson, WY 83001</span>
+        </div>
+        <div class="stop-duration">⏱ ~2 hrs</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">10:00p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Sleep</div>
+        <div class="stop-name">Jackson, WY</div>
+        <div class="stop-note">Straight to bed. Yellowstone at 6 AM tomorrow — biggest day of the trip.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     DAY 2 — SUNDAY
+     ====================================================== -->
+<div class="day-section" id="day-2">
+  <div class="day-header">
+    <div class="day-number">2</div>
+    <div class="day-date">Sunday · July 12, 2026</div>
+    <div class="day-route">Jackson → Yellowstone → Denver</div>
+    <div class="day-stats">
+      <span class="pill">~520 miles</span>
+      <span class="pill">~9.5 hrs driving</span>
+      <span class="pill">Depart 6:00 AM</span>
+      <span class="pill pill-warn">Longest Day</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Goal<strong>Denver by 7 PM</strong></div>
+    <div class="summary-item">Vibe<strong>Crown jewel day 🌈</strong></div>
+    <div class="summary-item">Tonight<strong>Last night with friend</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Legs</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Jackson,+WY/Yellowstone+National+Park,+WY/Denver,+CO" target="_blank">Jackson → Yellowstone → Denver</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">6:00a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Depart</div>
+        <div class="stop-name">Jackson, WY — North on US-191</div>
+        <div class="stop-note">~1.25 hrs to Yellowstone south entrance. Early entry = minimal crowds at Grand Prismatic. This timing is critical.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:15a</div>
+      <div class="stop-dot dot-landmark"></div>
+      <div class="stop-content">
+        <div class="stop-label label-landmark">Enter Park</div>
+        <div class="stop-name">Yellowstone South Entrance</div>
+        <div class="stop-note">Show your <em>America the Beautiful Pass.</em> Head straight north on Grand Loop Road to Fairy Falls Trailhead parking — don't stop anywhere else yet.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=44.1383,-110.6677" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            44.1383, -110.6677
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">8:00a</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">🌈 Must Do</div>
+        <div class="stop-name">Grand Prismatic Spring Overlook, Yellowstone</div>
+        <div class="stop-note">Park at <em>Fairy Falls Trailhead</em> — NOT the Grand Prismatic boardwalk parking lot (different location). Cross the Firehole River bridge, hike 0.8 miles to the overlook platform. Rainbow hot spring from above. One of the most otherworldly sights in America. Parking fills by 9 AM — arriving at 8 is key.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=44.5153,-110.8326" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            44.5153, -110.8326
+          </a>
+          <span style="font-size:11px;color:#555;">Fairy Falls Trailhead (1 mi south of Midway Geyser Basin)</span>
+        </div>
+        <div class="stop-duration">⏱ 60 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:30a</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">🌋 Must Do</div>
+        <div class="stop-name">Old Faithful, Yellowstone</div>
+        <div class="stop-note">Drive south ~6 miles to Old Faithful Village. Check the eruption board at the visitor center — predictions accurate within 10 min. Walk the full geyser boardwalk loop while you wait. Erupts ~every 90 min. Don't leave until you see it erupt.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=44.4605,-110.8281" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            44.4605, -110.8281
+          </a>
+          <span style="font-size:11px;color:#555;">Old Faithful, Yellowstone National Park, WY 82190</span>
+        </div>
+        <div class="stop-duration">⏱ 75 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">11:30a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Exit Yellowstone South</div>
+        <div class="stop-name">South Entrance → US-191 South → US-189 South</div>
+        <div class="stop-note">Head south back through Grand Teton briefly, then US-189 South toward Kemmerer. Long haul south through Wyoming ahead.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">1:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Lunch</div>
+        <div class="stop-name">Kemmerer, WY</div>
+        <div class="stop-note">Critical fuel stop — remote stretch ahead. Fill completely. Eat here. I-80 East then I-25 South into Colorado from Rock Springs.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=41.7939,-110.5340" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            41.7939, -110.5340
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">2:30p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Rock Springs, WY</div>
+        <div class="stop-note">Top up. I-80 East then I-25 South from here into Colorado. Open high desert — great driving, flat and fast.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=41.5875,-109.2029" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            41.5875, -109.2029
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">5:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Fort Collins, CO</div>
+        <div class="stop-note">Last stop before Denver. ~1 hr to the city from here on I-25 South.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=40.5853,-105.0844" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            40.5853, -105.0844
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">6:30p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Check In</div>
+        <div class="stop-name">Denver, CO — Hotel</div>
+        <div class="stop-note">Budget hotel near downtown or airport (~$80–100). Both staying tonight — last night together on the road. Grab dinner in LoDo neighborhood. Celebrate the best driving day of the trip.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=39.7392,-104.9903" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            39.7392, -104.9903
+          </a>
+        </div>
+        <a class="motel-link" href="https://www.booking.com/searchresults.html?ss=Denver%2C+Colorado&checkin=2026-07-12&checkout=2026-07-13" target="_blank">🛏 Find a hotel in Denver</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     DAY 3 — MONDAY
+     ====================================================== -->
+<div class="day-section" id="day-3">
+  <div class="day-header">
+    <div class="day-number">3</div>
+    <div class="day-date">Monday · July 13, 2026</div>
+    <div class="day-route">Denver → Kansas City</div>
+    <div class="day-stats">
+      <span class="pill">~600 miles</span>
+      <span class="pill">~8.5 hrs driving</span>
+      <span class="pill">Airport drop ~8 AM</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Start<strong>✈️ Friend flies home</strong></div>
+    <div class="summary-item">Vibe<strong>Solo begins. Haul it.</strong></div>
+    <div class="summary-item">Tonight<strong>World-famous BBQ 🍖</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Full leg</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Denver+International+Airport,+Denver,+CO/Kansas+City,+MO" target="_blank">DEN Airport → Kansas City</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">7:30a</div>
+      <div class="stop-dot dot-airport"></div>
+      <div class="stop-content">
+        <div class="stop-label label-airport">✈️ Drop-Off</div>
+        <div class="stop-name">Denver International Airport (DEN)</div>
+        <div class="stop-note">Drop your friend at departures. DEN is one of the best-connected airports in the US — easy flights home. Say your goodbyes. Then I-70 East from the airport.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=39.8561,-104.6737" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            39.8561, -104.6737
+          </a>
+          <span style="font-size:11px;color:#555;">8500 Peña Blvd, Denver, CO 80249</span>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">8:00a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Solo Depart</div>
+        <div class="stop-name">I-70 East — Denver to Kansas City</div>
+        <div class="stop-note">Flat, fast, and largely featureless through Kansas. Podcast day. Audiobook day. Good time to call people. Just eat miles — this is the grind day.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:30a</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Limon, CO</div>
+        <div class="stop-note">~90 miles east of Denver. Quick fuel — gas stations get sparse in eastern Colorado. Don't skip this one.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=39.2644,-103.6918" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            39.2644, -103.6918
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">11:30a</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Food</div>
+        <div class="stop-name">Hays, KS</div>
+        <div class="stop-note">Rough midpoint of the day. Real break — stretch properly, eat something, refuel. You're roughly halfway to KC.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=38.8794,-99.3268" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            38.8794, -99.3268
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">1:30p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Salina, KS</div>
+        <div class="stop-note">Quick top-up. About 190 miles to KC from here.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=38.8403,-97.6114" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            38.8403, -97.6114
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">4:00p</div>
+      <div class="stop-dot dot-food"></div>
+      <div class="stop-content">
+        <div class="stop-label label-food">🍖 Legendary Stop</div>
+        <div class="stop-name">Joe's Kansas City BBQ — 3002 W 47th Ave</div>
+        <div class="stop-note">Famously inside a gas station. Order the Z-Man brisket sandwich. <em>Cheap and genuinely world-class.</em> This is a road trip milestone. Cash or card fine.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=39.0333,-94.6196" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            39.0333, -94.6196
+          </a>
+          <span style="font-size:11px;color:#555;">3002 W 47th Ave, Kansas City, KS 66103</span>
+        </div>
+        <div class="stop-duration">⏱ 45 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">5:30p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Check In + Sleep</div>
+        <div class="stop-name">Kansas City, MO</div>
+        <div class="stop-note">Early arrival — easy night. Budget motel near I-70 (~$70–80). Rest up for Nashville tomorrow.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=39.0997,-94.5786" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            39.0997, -94.5786
+          </a>
+        </div>
+        <a class="motel-link" href="https://www.booking.com/searchresults.html?ss=Kansas+City%2C+Missouri&checkin=2026-07-13&checkout=2026-07-14" target="_blank">🛏 Find a motel in Kansas City</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     DAY 4 — TUESDAY
+     ====================================================== -->
+<div class="day-section" id="day-4">
+  <div class="day-header">
+    <div class="day-number">4</div>
+    <div class="day-date">Tuesday · July 14, 2026</div>
+    <div class="day-route">Kansas City → Nashville</div>
+    <div class="day-stats">
+      <span class="pill">~550 miles</span>
+      <span class="pill">~8 hrs driving</span>
+      <span class="pill">Depart 6:00 AM</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Vibe<strong>Easiest day. Reward yourself.</strong></div>
+    <div class="summary-item">Terrain<strong>Midwest → Horse Country</strong></div>
+    <div class="summary-item">Tonight<strong>🎸 Broadway honky-tonks</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Full leg</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Kansas+City,+MO/Nashville,+TN" target="_blank">Kansas City → Nashville</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">6:00a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Depart</div>
+        <div class="stop-name">Kansas City, MO — I-70 East</div>
+        <div class="stop-note">Rolling through Missouri toward St. Louis. Decent scenery — rolling farmland, the Missouri River. Not boring.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:30a</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Breakfast</div>
+        <div class="stop-name">Columbia, MO</div>
+        <div class="stop-note">College town, good breakfast spots. Solid fuel and food stop about halfway to St. Louis.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=38.9517,-92.3341" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            38.9517, -92.3341
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:15a</div>
+      <div class="stop-dot dot-landmark"></div>
+      <div class="stop-content">
+        <div class="stop-label label-landmark">Optional Quick Stop</div>
+        <div class="stop-name">Gateway Arch, St. Louis, MO</div>
+        <div class="stop-note"><em>Optional.</em> Pull off I-70 and park at the riverfront. Genuinely impressive up close. 20 minutes in and out if you stay efficient.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=38.6247,-90.1848" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            38.6247, -90.1848
+          </a>
+          <span style="font-size:11px;color:#555;">Gateway Arch, St. Louis, MO 63102</span>
+        </div>
+        <div class="stop-duration">⏱ 20 min optional</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">12:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Lunch</div>
+        <div class="stop-name">Louisville, KY</div>
+        <div class="stop-note">Great lunch stop. I-65 South into Tennessee from here. The Bluegrass Region of Kentucky is beautiful — rolling green horse country, white fences, limestone hills. Slow down and enjoy.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=38.2527,-85.7585" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            38.2527, -85.7585
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 45 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">2:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Bowling Green, KY</div>
+        <div class="stop-note">Quick top-up. About 1 hour to Nashville from here.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=36.9685,-86.4808" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            36.9685, -86.4808
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">3:30p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">Check In Early</div>
+        <div class="stop-name">Nashville, TN — Motel</div>
+        <div class="stop-note">Budget motel off I-65 (~$80–100). Check in, shower, change. You've got a whole evening ahead.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=36.1627,-86.7816" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            36.1627, -86.7816
+          </a>
+        </div>
+        <a class="motel-link" href="https://www.booking.com/searchresults.html?ss=Nashville%2C+Tennessee&checkin=2026-07-14&checkout=2026-07-15" target="_blank">🛏 Find a motel in Nashville</a>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">5:00p</div>
+      <div class="stop-dot dot-food"></div>
+      <div class="stop-content">
+        <div class="stop-label label-food">🍗 Dinner</div>
+        <div class="stop-name">Hattie B's Hot Chicken</div>
+        <div class="stop-note">Nashville hot chicken is non-negotiable. Order "hot" not "shut the cluck up" for your first time. ~$12–15.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=36.1501,-86.7922" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            36.1501, -86.7922
+          </a>
+          <span style="font-size:11px;color:#555;">112 19th Ave S, Nashville, TN 37203</span>
+        </div>
+        <div class="stop-duration">⏱ 45 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">6:30p</div>
+      <div class="stop-dot dot-event"></div>
+      <div class="stop-content">
+        <div class="stop-label label-event">🎸 Evening Out</div>
+        <div class="stop-name">Lower Broadway Honky-Tonk Strip</div>
+        <div class="stop-note">Most bars are <em>free entry</em> with live music from afternoon onwards. Hit the 3rd floor of Honky Tonk Central (329 Broadway) for views down the strip. Robert's Western World for a more authentic vibe. Walk bar to bar at your own pace.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=36.1609,-86.7769" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            36.1609, -86.7769
+          </a>
+          <span style="font-size:11px;color:#555;">329 Broadway, Nashville, TN 37201</span>
+        </div>
+        <div class="stop-duration">⏱ 2–3 hrs, up to you</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     DAY 5 — WEDNESDAY
+     ====================================================== -->
+<div class="day-section" id="day-5">
+  <div class="day-header">
+    <div class="day-number">5</div>
+    <div class="day-date">Wednesday · July 15, 2026</div>
+    <div class="day-route">Nashville → Smokies → Miami</div>
+    <div class="day-stats">
+      <span class="pill">~910 miles</span>
+      <span class="pill">~13 hrs driving</span>
+      <span class="pill">Depart 6:00 AM</span>
+      <span class="pill pill-warn">Epic Final Day</span>
+    </div>
+  </div>
+
+  <div class="day-summary">
+    <div class="summary-item">Morning<strong>Great Smoky Mountains</strong></div>
+    <div class="summary-item">Afternoon<strong>Long haul south</strong></div>
+    <div class="summary-item">Tonight<strong>🌊 Miami Beach</strong></div>
+  </div>
+
+  <div class="maps-bar">
+    <span class="maps-bar-label">🗺 Legs</span>
+    <a class="maps-link" href="https://www.google.com/maps/dir/Nashville,+TN/Great+Smoky+Mountains+National+Park/Miami,+FL" target="_blank">Nashville → Smokies → Miami</a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="stop">
+      <div class="stop-time">6:00a</div>
+      <div class="stop-dot dot-drive"></div>
+      <div class="stop-content">
+        <div class="stop-label label-drive">Depart</div>
+        <div class="stop-name">Nashville, TN — I-40 East</div>
+        <div class="stop-note">East toward Knoxville. Tennessee countryside at dawn is beautiful. ~2.5 hrs to the Smokies entrance.</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:00a</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Coffee</div>
+        <div class="stop-name">Cookeville, TN</div>
+        <div class="stop-note">Quick fuel and coffee. About 1.5 hrs to the Smokies from here.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=36.1628,-85.5016" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            36.1628, -85.5016
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">9:00a</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">🌿 Hike</div>
+        <div class="stop-name">Laurel Falls Trail, Great Smoky Mountains</div>
+        <div class="stop-note">Paved trail, 2.6 miles round trip. Easy on the injury — take the downhill return gently. One of the most beautiful waterfalls in the park. <em>Arrive before 9:30 AM — parking fills completely by 10 AM in July.</em> Free with America the Beautiful Pass.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=35.6797,-83.5988" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            35.6797, -83.5988
+          </a>
+          <span style="font-size:11px;color:#555;">Laurel Falls Trailhead, Fighting Creek Gap Rd, TN 37862</span>
+        </div>
+        <div class="stop-duration">⏱ 90 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">11:00a</div>
+      <div class="stop-dot dot-scenic"></div>
+      <div class="stop-content">
+        <div class="stop-label label-scenic">Scenic Drive</div>
+        <div class="stop-name">Newfound Gap Road (US-441) Summit Overlook</div>
+        <div class="stop-note">Drive US-441 straight through the park. Stop at the Newfound Gap summit overlook — sweeping Appalachian views in every direction. 10 min stop max, then continue east toward Cherokee, NC.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=35.6131,-83.4247" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            35.6131, -83.4247
+          </a>
+          <span style="font-size:11px;color:#555;">Newfound Gap, US-441, Great Smoky Mountains NP</span>
+        </div>
+        <div class="stop-duration">⏱ 10 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">12:00p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Lunch</div>
+        <div class="stop-name">Cherokee, NC or Sylva, NC</div>
+        <div class="stop-note">Exit the park east side. Fuel up and eat. Then US-74 East to I-85 South toward Atlanta. Long haul begins.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=35.4662,-83.3096" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            35.4662, -83.3096
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">2:30p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Gainesville, GA (before Atlanta)</div>
+        <div class="stop-note">Fill up before Atlanta — avoid city fuel prices. Stay on I-85 straight through downtown Atlanta. Should be fine mid-afternoon on a Wednesday.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=34.2979,-83.8241" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            34.2979, -83.8241
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">5:30p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas + Food</div>
+        <div class="stop-name">Valdosta, GA</div>
+        <div class="stop-note">Last Georgia stop. Eat something real — you have ~4 hrs to Miami. I-75 South into Florida from here.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=30.8327,-83.2785" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            30.8327, -83.2785
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 30 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">7:30p</div>
+      <div class="stop-dot dot-fuel"></div>
+      <div class="stop-content">
+        <div class="stop-label label-fuel">Gas</div>
+        <div class="stop-name">Gainesville or Ocala, FL</div>
+        <div class="stop-note">Central Florida fuel top-up. About 3 hrs to Miami. You can smell the finish line.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=29.1872,-82.1401" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            29.1872, -82.1401
+          </a>
+        </div>
+        <div class="stop-duration">⏱ 15 min</div>
+      </div>
+    </div>
+
+    <div class="stop">
+      <div class="stop-time">~10:00p</div>
+      <div class="stop-dot dot-sleep"></div>
+      <div class="stop-content">
+        <div class="stop-label label-sleep">🌊 Arrived</div>
+        <div class="stop-name">Miami Beach, FL</div>
+        <div class="stop-note">Park the car. Walk to the ocean. Stand in the water. You just drove from Portland to Miami. Take it in.</div>
+        <div class="coords-row">
+          <a class="coords-chip" href="https://maps.google.com/?q=25.7907,-80.1300" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            25.7907, -80.1300
+          </a>
+          <span style="font-size:11px;color:#555;">Miami Beach, FL 33139</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================================================
+     TIPS & BUDGET
+     ====================================================== -->
+<div class="day-section" id="day-6">
+  <div class="day-header">
+    <div class="day-number">$</div>
+    <div class="day-date">Planning Reference</div>
+    <div class="day-route">Tips, Budget & Essentials</div>
+  </div>
+
+  <div class="info-box stripe" style="margin-top:16px;">
+    <div class="info-title">🎫 Before You Leave</div>
+    <ul>
+      <li>Buy <strong>America the Beautiful Pass</strong> ($80) at store.usgs.gov — covers Yellowstone, Tetons, Smokies</li>
+      <li>Jackson Hole Rodeo tickets already purchased ✓ — jhrodeo.com — Saturday July 11 at 8 PM</li>
+      <li>Download <strong>offline Google Maps</strong> for WY and SD — cell signal disappears in the parks</li>
+      <li>Save all stop coordinates as pins in Google Maps <strong>My Maps</strong> before departure</li>
+      <li>Laurel Falls parking fills by 10 AM in July — arriving at 9 AM is essential</li>
+      <li><strong>Fairy Falls Trailhead</strong> for Grand Prismatic Overlook — NOT the Grand Prismatic boardwalk lot</li>
+    </ul>
+  </div>
+
+  <div class="info-box sky" style="margin-top:12px;">
+    <div class="info-title">⛽ Gas Strategy</div>
+    <ul>
+      <li>Never let tank drop below ¼ in Wyoming — stations are far apart</li>
+      <li>Fill up before entering national parks — gas inside is much pricier</li>
+      <li>Fill up in Kemmerer WY on Day 2 — long remote stretch south to Rock Springs</li>
+      <li>Fill up before Atlanta on Day 5 (Gainesville GA) — city prices are higher</li>
+      <li>Total fuel estimate: ~$370–400 for the full trip</li>
+    </ul>
+  </div>
+
+  <div class="info-box rust" style="margin-top:12px;">
+    <div class="info-title">🌡️ July Weather Notes</div>
+    <ul>
+      <li>Yellowstone: Warm days (70s°F), cold mornings (40s°F) — bring a layer</li>
+      <li>Wyoming high desert: Can be 95°F+ — hydrate constantly in the car</li>
+      <li>Smokies: Humid and warm, afternoon thunderstorms possible</li>
+      <li>Florida: Hot and humid — AC working hard on the final stretch</li>
+      <li>Sunset in Wyoming: ~9 PM in July — maximize every hour of daylight</li>
+    </ul>
+  </div>
+
+  <div class="info-box purple" style="margin-top:12px;">
+    <div class="info-title">🗺 Key Google Maps Pins — Quick Reference</div>
+    <ul>
+      <li><strong>Shoshone Falls:</strong> 4155 Shoshone Falls Grade Rd, Twin Falls, ID 83301</li>
+      <li><strong>Mormon Row:</strong> Antelope Flats Rd, Moose, WY 83012 (43.6655, -110.6645)</li>
+      <li><strong>Jenny Lake:</strong> Jenny Lake Visitor Center, Moose, WY 83012</li>
+      <li><strong>Jackson Hole Rodeo:</strong> 447 Snow King Ave, Jackson, WY 83001</li>
+      <li><strong>Grand Prismatic Overlook:</strong> Fairy Falls Trailhead (44.5153, -110.8326)</li>
+      <li><strong>Old Faithful:</strong> Old Faithful, Yellowstone NP, WY 82190</li>
+      <li><strong>Joe's KC BBQ:</strong> 3002 W 47th Ave, Kansas City, KS 66103</li>
+      <li><strong>Hattie B's Nashville:</strong> 112 19th Ave S, Nashville, TN 37203</li>
+      <li><strong>Honky Tonk Central:</strong> 329 Broadway, Nashville, TN 37201</li>
+      <li><strong>Laurel Falls Trailhead:</strong> Fighting Creek Gap Rd, TN 37862 (35.6797, -83.5988)</li>
+      <li><strong>Newfound Gap Overlook:</strong> 35.6131, -83.4247 (summit on US-441)</li>
+    </ul>
+  </div>
+
+  <div class="info-box sage" style="margin-top:12px;">
+    <div class="info-title">💰 Estimated Budget</div>
+    <div class="budget-row"><span>Fuel (~3,400 mi total)</span><span>~$390</span></div>
+    <div class="budget-row"><span>Lodging — 5 nights budget motels</span><span>~$420</span></div>
+    <div class="budget-row"><span>America the Beautiful Pass</span><span>$80</span></div>
+    <div class="budget-row"><span>Rodeo tickets (2 people)</span><span>~$90</span></div>
+    <div class="budget-row"><span>Food (~$20/day × 6 days)</span><span>~$120</span></div>
+    <div class="budget-row"><span>Misc (parking, Shoshone Falls, etc.)</span><span>~$40</span></div>
+    <div class="budget-row"><span><strong>Total Estimated</strong></span><span><strong>~$1,140</strong></span></div>
+  </div>
+
+  <div class="legend" style="margin-top:16px;">
+    <div class="legend-title">Stop Types</div>
+    <div class="legend-items">
+      <div class="legend-item"><div class="legend-dot" style="background:#333;border:1px solid #444"></div>Drive</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--rust)"></div>Gas / Fuel</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sage)"></div>Scenic</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div>Landmark</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--horizon)"></div>Food</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--stripe)"></div>Sleep</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Event</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div>Airport</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Portland → Miami &nbsp;·&nbsp; ~3,400 miles &nbsp;·&nbsp; July 10–15, 2026</footer>
+
+<script>
+  const sections = document.querySelectorAll('.day-section');
+  const tabs = document.querySelectorAll('.day-tab');
+
+  function showDay(n) {
+    sections.forEach(s => s.classList.remove('active'));
+    tabs.forEach(t => t.classList.remove('active'));
+    sections[n].classList.add('active');
+    tabs[n].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
